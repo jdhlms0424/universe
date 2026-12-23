@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Universe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- 상단 메뉴 -->
+        <header class="topbar">
+            <div class="brand">MY UNIVERSE</div>
+
+            <div class="top-actions">
+                <span class="save-status" id="saveStatus">● 준비 중</span>
+                <button id="homeButton" class="home-button">책상으로</button>
+                <button id="userButton" class="home-button">사용자 변경</button>
+            </div>
+        </header>
+
+        <!-- 메인 화면 -->
+        <main id="view" class="view"></main>
+
+    </div>
+
+    <!-- 기록 추가 및 수정 창 -->
+    <div id="modal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <button id="closeModal" class="close-button">×</button>
+
+            <p class="eyebrow">MY PERSONAL RECORD</p>
+
+            <h2 id="modalTitle">새로운 기록</h2>
+
+            <form id="recordForm">
+
+                <!-- 제목 -->
+                <label for="recordTitle">제목</label>
+                <input
+                    id="recordTitle"
+                    type="text"
+                    required
+                    placeholder="제목을 입력하세요"
+                >
+
+                <!-- 카테고리 -->
+                <label for="recordCategory">카테고리</label>
+
+                <select id="recordCategory">
+                    <option value="">카테고리 선택</option>
+                </select>
+
+                <button type="button" id="addCategoryButton">
+                    ＋ 카테고리 추가
+                </button>
+
+                <button type="button" id="deleteCategoryButton">
+                    － 카테고리 삭제
+                </button>
+
+                <!-- 날짜 -->
+                <label for="recordDate">날짜</label>
+                <input
+                    id="recordDate"
+                    type="date"
+                >
+
+                <!-- 가계부 전용 항목 -->
+                <div id="financeFields" class="hidden">
+
+                    <label for="recordKind">거래 유형</label>
+
+                    <select id="recordKind">
+                        <option value="expense">지출</option>
+                        <option value="income">수입</option>
+                    </select>
+
+                    <label for="recordAmount">금액 (원)</label>
+
+                    <input
+                        id="recordAmount"
+                        type="number"
+                        min="0"
+                        placeholder="금액"
+                    >
+
+                </div>
+
+                <!-- 상세 내용 -->
+                <label for="recordMemo">상세 내용</label>
+
+                <textarea
+                    id="recordMemo"
+                    rows="4"
+                    placeholder="내용을 작성하세요"
+                ></textarea>
+
+                <!-- 저장 -->
+                <button class="primary-button" type="submit">
+                    저장하기
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript 연결 -->
+    <script src="script.js"></script>
+
+</body>
+</html>

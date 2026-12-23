@@ -1,0 +1,1042 @@
+/* =====================================
+   MY UNIVERSE - STYLE CSS
+   PART 1
+===================================== */
+
+/* 기본 설정 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #241912;
+    color: #eee4d4;
+    font-family: "Malgun Gothic", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 상단 메뉴 */
+
+.topbar {
+    min-height: 72px;
+    padding: 0 35px;
+    background: #19130f;
+    border-bottom: 1px solid #51402d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand {
+    color: #e7c99b;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    letter-spacing: 3px;
+}
+
+.top-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.save-status {
+    font-size: 11px;
+    color: #91c4a0;
+}
+
+.home-button {
+    background: transparent;
+    color: #d8c3a5;
+    border: 1px solid #725b42;
+    padding: 9px 16px;
+    border-radius: 5px;
+}
+
+/* 메인 화면 */
+
+.view {
+    min-height: calc(100vh - 72px);
+}
+
+/* 메인 책상 */
+
+.desk {
+    min-height: calc(100vh - 72px);
+    padding: 45px;
+    position: relative;
+    overflow: hidden;
+
+    background-color: #493322;
+    background-image:
+        repeating-linear-gradient(
+            2deg,
+            transparent 0px,
+            rgba(255,255,255,.025) 2px,
+            transparent 5px,
+            rgba(0,0,0,.08) 8px
+        ),
+        linear-gradient(
+            125deg,
+            #65472f,
+            #352318 65%,
+            #513927
+        );
+}
+
+.desk-heading {
+    text-align: center;
+    margin: 10px auto 40px;
+}
+
+.desk-heading p {
+    color: #d1b38a;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.desk-heading h1 {
+    color: #f0dfc4;
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 4vw, 40px);
+    font-weight: normal;
+}
+
+.desk-heading span {
+    display: block;
+    margin-top: 12px;
+    color: #d0b99a;
+    font-size: 13px;
+}
+
+/* 책상 위 노트 */
+
+.notebook-area {
+    max-width: 1000px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+    gap: 35px;
+}
+
+.notebook {
+    min-height: 210px;
+    border: none;
+    border-radius: 5px 12px 12px 5px;
+    padding: 24px;
+    text-align: left;
+
+    position: relative;
+    overflow: hidden;
+
+    color: #f2e5d0;
+
+    box-shadow:
+        8px 13px 20px rgba(0,0,0,.38),
+        inset 5px 0 5px rgba(255,255,255,.08);
+
+    transition: .25s;
+}
+
+.notebook:hover {
+    transform: translateY(-9px) rotate(0deg) scale(1.025);
+
+    box-shadow:
+        12px 20px 25px rgba(0,0,0,.45);
+}
+
+.notebook:nth-child(1) {
+    background: linear-gradient(135deg, #79513b, #493022);
+    transform: rotate(-2deg);
+}
+
+.notebook:nth-child(2) {
+    background: linear-gradient(135deg, #4d6351, #293e32);
+    transform: rotate(2deg);
+}
+
+.notebook:nth-child(3) {
+    background: linear-gradient(135deg, #68506b, #3d3046);
+    transform: rotate(1.5deg);
+}
+
+.notebook:nth-child(4) {
+    background: linear-gradient(135deg, #49647a, #293d50);
+    transform: rotate(-2deg);
+}
+
+.notebook-icon {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 35px;
+}
+
+.notebook h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.notebook p {
+    font-size: 11px;
+    margin-top: 9px;
+    color: #e0d2be;
+}
+
+.notebook small {
+    display: block;
+    margin-top: 20px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    opacity: .75;
+}
+
+/* 빠른 메모 */
+
+.quick-note {
+    max-width: 600px;
+    margin: 55px auto 10px;
+    padding: 25px;
+
+    background: #e4d3b5;
+    color: #55412e;
+
+    box-shadow: 7px 12px 20px #21160f88;
+
+    transform: rotate(-1deg);
+}
+
+.quick-note h3 {
+    font-family: Georgia, serif;
+    margin-bottom: 12px;
+}
+
+.quick-note textarea {
+    width: 100%;
+    border: none;
+    resize: vertical;
+    outline: none;
+
+    background: transparent;
+    color: #55412e;
+
+    min-height: 65px;
+}
+/* =====================================
+   MY UNIVERSE - STYLE CSS
+   PART 2
+===================================== */
+
+/* 내부 관리 화면 */
+
+.inner-page {
+    min-height: calc(100vh - 72px);
+    padding: 45px;
+    background: #211b17;
+}
+
+.page-heading {
+    max-width: 1000px;
+    margin: 0 auto 30px;
+}
+
+.eyebrow {
+    color: #c6a77b;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.page-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: #b5a796;
+    font-size: 13px;
+}
+
+/* 기록 도구 모음 */
+
+.toolbar {
+    max-width: 1000px;
+    margin: auto auto 22px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.primary-button {
+    background: #a77e4d;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    transition: .2s;
+}
+
+.primary-button:hover {
+    background: #c0925c;
+}
+
+/* 기록 목록 */
+
+.record-list {
+    max-width: 1000px;
+    margin: auto;
+
+    display: grid;
+    gap: 12px;
+}
+
+.record {
+    padding: 20px;
+    background: #302720;
+    border: 1px solid #514333;
+    border-radius: 7px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    overflow-wrap: anywhere;
+}
+
+.record h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.record p,
+.record small {
+    color: #b9aa98;
+    font-size: 12px;
+}
+
+.record-amount {
+    color: #e5c28d;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+/* 기록 수정 및 삭제 버튼 */
+
+.record-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.record-actions button {
+    background: transparent;
+    color: #d4bd9d;
+    border: 1px solid #68543e;
+    padding: 7px 10px;
+    border-radius: 4px;
+}
+
+/* 기록이 없을 때 */
+
+.empty {
+    text-align: center;
+    padding: 60px 15px;
+    color: #b6a48e;
+    border: 1px dashed #65513d;
+    border-radius: 8px;
+}
+
+/* 가계부 요약 */
+
+.finance-summary {
+    max-width: 1000px;
+    margin: 0 auto 25px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.summary-box {
+    background: #302720;
+    border: 1px solid #514333;
+    padding: 22px;
+    border-radius: 7px;
+}
+
+.summary-box span {
+    display: block;
+    color: #b9aa98;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.summary-box strong {
+    color: #ead4b0;
+    font-size: 20px;
+}
+
+/* 팝업 */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #000b;
+
+    display: grid;
+    place-items: center;
+
+    padding: 15px;
+    z-index: 10;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 30px;
+
+    background: #302720;
+    border: 1px solid #806344;
+    border-radius: 9px;
+
+    position: relative;
+}
+
+.modal-content h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    margin-bottom: 22px;
+}
+
+/* 팝업 닫기 버튼 */
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+
+    border: none;
+    background: none;
+    color: #e8d8c2;
+    font-size: 26px;
+}
+
+/* 팝업 입력창 */
+
+.modal-content label {
+    display: block;
+    margin: 16px 0 7px;
+    color: #d4c1a5;
+    font-size: 12px;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    width: 100%;
+    padding: 12px;
+
+    background: #211b17;
+    color: #f1e5d5;
+
+    border: 1px solid #62503e;
+    border-radius: 5px;
+
+    outline: none;
+}
+
+/* 입력창 선택 효과 */
+
+.modal-content input:focus,
+.modal-content textarea:focus,
+.modal-content select:focus {
+    border-color: #c0925c;
+}
+
+/* 팝업 저장 버튼 */
+
+.modal-content form > .primary-button {
+    width: 100%;
+    margin-top: 22px;
+}
+/* =====================================
+   MY UNIVERSE - STYLE CSS
+   PART 3
+===================================== */
+
+/* 모바일 화면 */
+
+@media (max-width: 650px) {
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .brand {
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    .top-actions {
+        gap: 10px;
+    }
+
+    .save-status {
+        font-size: 9px;
+    }
+
+    .home-button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .desk {
+        padding: 30px 17px;
+    }
+
+    .notebook-area {
+        gap: 17px;
+    }
+
+    .notebook {
+        min-height: 175px;
+        padding: 17px;
+    }
+
+    .notebook h2 {
+        font-size: 18px;
+    }
+
+    .notebook-icon {
+        margin-bottom: 25px;
+    }
+
+    .inner-page {
+        padding: 30px 17px;
+    }
+
+    .finance-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .record {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .record-actions {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .notebook-area {
+        grid-template-columns: 1fr;
+    }
+
+    .notebook {
+        min-height: 160px;
+    }
+
+    .desk-heading h1 {
+        font-size: 25px;
+    }
+
+    .quick-note {
+        margin-top: 35px;
+    }
+}
+
+/* 데이터 백업 공간 */
+
+.backup-area {
+    max-width: 600px;
+    margin: 45px auto 10px;
+    padding: 22px;
+    text-align: center;
+
+    background: rgba(25, 19, 15, .65);
+    border: 1px solid #725b42;
+    border-radius: 8px;
+}
+
+.backup-area h3 {
+    color: #e7c99b;
+    font-family: Georgia, serif;
+    margin-bottom: 10px;
+}
+
+.backup-area p {
+    color: #c8b69e;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.backup-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* =====================================
+   USER SELECT SCREEN
+===================================== */
+
+.user-select-page {
+    min-height: calc(100vh - 72px);
+    padding: 45px 20px 70px;
+
+    background:
+        radial-gradient(ellipse at top, #71543b 0%, transparent 65%),
+        linear-gradient(135deg, #493322, #241912 75%);
+}
+
+.user-heading {
+    text-align: center;
+    margin: 25px auto 45px;
+}
+
+.user-heading .eyebrow {
+    color: #d6b98f;
+    letter-spacing: 5px;
+}
+
+.user-heading h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: normal;
+    color: #f0dfc4;
+    margin: 15px 0;
+}
+
+.user-heading p {
+    color: #cbb89d;
+    font-size: 13px;
+}
+
+/* 사용자 책상 */
+
+.user-desk {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px;
+
+    background:
+        repeating-linear-gradient(
+            2deg,
+            transparent 0px,
+            rgba(255,255,255,.025) 3px,
+            transparent 7px
+        ),
+        linear-gradient(130deg, #69482f, #382519);
+
+    border: 1px solid #806344;
+    border-radius: 10px;
+    box-shadow: 0 20px 40px #0007;
+}
+
+/* 사용자 책 목록 */
+
+.user-books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 25px;
+}
+
+/* 사용자 카드 */
+
+.user-book {
+    min-height: 190px;
+    border: none;
+    border-radius: 5px 12px 12px 5px;
+    padding: 22px;
+
+    color: #f2e5d0;
+    text-align: left;
+    cursor: pointer;
+
+    box-shadow: 7px 12px 18px #0006;
+    transition: .25s;
+    position: relative;
+}
+
+.user-book:nth-child(4n+1) {
+    background: linear-gradient(135deg, #79513b, #493022);
+}
+
+.user-book:nth-child(4n+2) {
+    background: linear-gradient(135deg, #4d6351, #293e32);
+}
+
+.user-book:nth-child(4n+3) {
+    background: linear-gradient(135deg, #68506b, #3d3046);
+}
+
+.user-book:nth-child(4n) {
+    background: linear-gradient(135deg, #49647a, #293d50);
+}
+
+.user-book:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: 10px 18px 25px #0008;
+}
+
+.user-book-icon {
+    display: block;
+    font-size: 34px;
+    margin-bottom: 25px;
+}
+
+.user-book h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: normal;
+    overflow-wrap: anywhere;
+}
+
+.user-book small {
+    display: block;
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: .75;
+}
+
+/* 사용자 카드 버튼 */
+
+.user-book-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+.user-book-actions button {
+    background: #0003;
+    color: #fff0dc;
+    border: 1px solid #ffffff55;
+    border-radius: 4px;
+    padding: 6px 9px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* 새로운 사용자 추가 */
+
+.add-user-book {
+    min-height: 190px;
+    border: 1px dashed #c9a77d;
+    border-radius: 7px;
+
+    background: #21180f55;
+    color: #e5cba5;
+    font-size: 16px;
+
+    transition: .2s;
+}
+
+.add-user-book:hover {
+    background: #ffffff12;
+    transform: translateY(-5px);
+}
+
+/* 하단 문구 */
+
+.user-footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #cbb89d;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+/* =====================================
+   MY UNIVERSE - STYLE CSS
+   PART 4
+===================================== */
+
+/* 사용자 선택 모바일 화면 */
+
+@media (max-width: 650px) {
+
+    .user-select-page {
+        padding: 25px 15px 45px;
+    }
+
+    .user-desk {
+        padding: 20px;
+    }
+
+    .user-books {
+        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .user-book,
+    .add-user-book {
+        min-height: 165px;
+        padding: 15px;
+    }
+
+    .user-book h2 {
+        font-size: 18px;
+    }
+
+    .topbar {
+        padding: 0 12px;
+    }
+
+    .top-actions {
+        gap: 7px;
+    }
+
+    .home-button {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+}
+
+/* =====================================
+   DESK CALENDAR
+===================================== */
+
+/* 달력 전체 화면 */
+
+.calendar-page {
+    min-height: calc(100vh - 72px);
+    padding: 40px 20px 60px;
+
+    background:
+        radial-gradient(ellipse at top, #71543b, transparent 65%),
+        linear-gradient(135deg, #493322, #241912);
+}
+
+/* 달력 제목 */
+
+.calendar-heading {
+    text-align: center;
+    margin: 20px auto 35px;
+}
+
+.calendar-heading h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 4vw, 36px);
+    font-weight: normal;
+    color: #f0dfc4;
+    margin: 15px 0;
+}
+
+.calendar-heading p {
+    color: #cbb89d;
+    font-size: 13px;
+}
+
+/* 탁상 달력 */
+
+.desk-calendar {
+    max-width: 560px;
+    margin: auto;
+    padding: 0 18px 18px;
+
+    background: linear-gradient(
+        135deg,
+        #79583c,
+        #493020
+    );
+
+    border: 1px solid #a17c53;
+    border-radius: 12px;
+
+    box-shadow: 0 22px 40px #0008;
+}
+
+/* 달력 위쪽 고리 */
+
+.calendar-top {
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calendar-rings {
+    display: flex;
+    gap: 55px;
+}
+
+.calendar-rings span {
+    width: 15px;
+    height: 27px;
+    border: 3px solid #c6a77b;
+    border-radius: 8px;
+    background: #382719;
+}
+
+/* 달력 종이 */
+
+.calendar-paper {
+    background: #e8dbc3;
+    color: #51402e;
+    padding: 25px;
+    border-radius: 5px;
+    box-shadow: 0 5px 12px #0005;
+}
+
+/* 이전 달 / 다음 달 버튼 */
+
+.calendar-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.calendar-controls button {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #b39a79;
+    border-radius: 50%;
+    color: #63482f;
+    background: #f4ead9;
+    font-size: 15px;
+}
+
+.calendar-controls button:hover {
+    background: #d7c19e;
+}
+
+.calendar-year {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #94744f;
+}
+
+.calendar-controls h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+}
+
+/* 요일 */
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.calendar-weekdays {
+    padding: 12px 0;
+    border-top: 1px solid #c9b99f;
+    border-bottom: 1px solid #c9b99f;
+    color: #8b6b4b;
+    font-size: 13px;
+}
+
+.calendar-weekdays span:first-child {
+    color: #b66b5c;
+}
+
+/* 날짜 */
+
+.calendar-grid {
+    padding-top: 12px;
+    gap: 5px;
+}
+
+.calendar-day {
+    min-width: 0;
+    min-height: 55px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #55422f;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.calendar-day:hover {
+    background: #d5c3a6;
+}
+
+.calendar-day:first-child {
+    color: #b66b5c;
+}
+
+/* 오늘 날짜 */
+
+.calendar-day.today {
+    background: #76543a;
+    color: white;
+    font-weight: bold;
+}
+
+.calendar-day small {
+    display: block;
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+/* 빈 날짜 */
+
+.calendar-empty {
+    min-height: 55px;
+}
+
+/* 달력 하단 문구 */
+
+.calendar-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #d7bc98;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* 작은 모바일 화면 */
+
+@media (max-width: 450px) {
+
+    .calendar-paper {
+        padding: 15px 8px;
+    }
+
+    .calendar-day,
+    .calendar-empty {
+        min-height: 45px;
+    }
+
+    .calendar-rings {
+        gap: 35px;
+    }
+}
