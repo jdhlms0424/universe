@@ -548,7 +548,7 @@ function addUser() {
    사용자 선택
 ========================================== */
 
-async function selectUser(id) { {
+async function selectUser(id) { 
     const users = loadUsers();
     const user = users.find(item => item.id === id);
 
