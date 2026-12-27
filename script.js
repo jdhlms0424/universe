@@ -4,6 +4,14 @@
    기본 설정 및 사용자 관리
 ========================================== */
 
+/* Supabase연결 */
+const SUPABASE_URL = "https://hsjqocieiacgrjfsvfjw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_tHNy0X-FP03pwe7tnNqFZg_VnResV08";
+
+const supabaseClient = window.supabase.createClient(
+   SUPABASE_URL,
+   SUPABASE_KEY
+   );
 /* ---------- 기본 HTML 요소 ---------- */
 
 const view = document.getElementById("view");
