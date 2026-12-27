@@ -222,50 +222,129 @@ function saveUsers(users) {
 
 /* ---------- 사용자별 기록 불러오기 ---------- */
 
+
+/* ---------- 사용자별 기록 불러오기 ---------- */
+
 function getDateStorageKey() {
     return STORAGE_KEY + "_" + selectedDate;
 }
 
-function loadData() {
+function normalizeData(parsed) {
+    return {
+        schedule: Array.isArray(parsed?.schedule) ? parsed.schedule : [],
+        finance: Array.isArray(parsed?.finance) ? parsed.finance : [],
+        inventory: Array.isArray(parsed?.inventory) ? parsed.inventory : [],
+        hobbies: Array.isArray(parsed?.hobbies) ? parsed.hobbies : [],
+        quickNote: typeof parsed?.quickNote === "string"
+            ? parsed.quickNote : ""
+    };
+}
+
+/* ---------- Supabase 기록 불러오기 ---------- */
+
+async function loadData() {
+    if (!currentUser || !selectedDate) {
+        return createEmptyData();
+    }
+
     try {
+        const { data: cloudRecord, error } = await supabaseClient
+            .from("daily_data")
+            .select("data")
+            .eq("user_id", currentUser.id)
+            .eq("record_date", selectedDate)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (cloudRecord) {
+            const loadedData = normalizeData(cloudRecord.data);
+
+            localStorage.setItem(
+                getDateStorageKey(),
+                JSON.stringify(loadedData)
+            );
+
+            return loadedData;
+        }
+
+        // 클라우드에 기록이 없으면 기존 브라우저 백업 확인
         const saved = localStorage.getItem(getDateStorageKey());
 
-        if (!saved) return createEmptyData();
+        if (saved) {
+            const localData = normalizeData(JSON.parse(saved));
 
-        const parsed = JSON.parse(saved);
+            // 기존 브라우저 기록을 클라우드로 이전
+            const { error: uploadError } = await supabaseClient
+                .from("daily_data")
+                .upsert({
+                    user_id: currentUser.id,
+                    record_date: selectedDate,
+                    data: localData,
+                    updated_at: new Date().toISOString()
+                }, {
+                    onConflict: "user_id,record_date"
+                });
 
-        return {
-            schedule: Array.isArray(parsed.schedule) ? parsed.schedule : [],
-            finance: Array.isArray(parsed.finance) ? parsed.finance : [],
-            inventory: Array.isArray(parsed.inventory) ? parsed.inventory : [],
-            hobbies: Array.isArray(parsed.hobbies) ? parsed.hobbies : [],
-            quickNote: typeof parsed.quickNote === "string"
-                ? parsed.quickNote : ""
-        };
+            if (uploadError) throw uploadError;
+
+            return localData;
+        }
+
+        return createEmptyData();
 
     } catch (error) {
-        console.error("기록 불러오기 오류:", error);
+        console.error("클라우드 기록 불러오기 오류:", error);
+
+        alert("클라우드 기록을 불러오지 못했습니다: " + error.message);
+
         return createEmptyData();
     }
 }
 
-/* ---------- 기록 저장 ---------- */
+/* ---------- Supabase 기록 저장 ---------- */
 
-function saveData() {
+async function saveData() {
+    if (!currentUser || !selectedDate) {
+        return false;
+    }
+
     try {
+        // 브라우저에 먼저 백업
         localStorage.setItem(
             getDateStorageKey(),
             JSON.stringify(data)
         );
 
-        setSaveStatus("● 저장 완료");
+        setSaveStatus("● 클라우드 저장 중...");
+
+        const { error } = await supabaseClient
+            .from("daily_data")
+            .upsert({
+                user_id: currentUser.id,
+                record_date: selectedDate,
+                data: data,
+                updated_at: new Date().toISOString()
+            }, {
+                onConflict: "user_id,record_date"
+            });
+
+        if (error) throw error;
+
+        setSaveStatus("● 클라우드 저장 완료");
+
         return true;
 
     } catch (error) {
-        console.error("저장 오류:", error);
+        console.error("클라우드 저장 오류:", error);
 
-        setSaveStatus("저장 실패");
-        alert("저장에 실패했습니다.");
+        setSaveStatus("● 클라우드 저장 실패");
+
+        alert(
+            "클라우드 저장에 실패했습니다.\n" +
+            "브라우저 백업은 유지되어 있습니다.\n\n" +
+            error.message
+        );
 
         return false;
     }
@@ -417,7 +496,7 @@ async function signInWithEmail() {
         String(today.getMonth() + 1).padStart(2, "0") + "-" +
         String(today.getDate()).padStart(2, "0");
 
-    data = loadData();
+    data = await loadData();
 
     loadCustomCategories();
 
@@ -469,7 +548,7 @@ function addUser() {
    사용자 선택
 ========================================== */
 
-function selectUser(id) {
+async function selectUser(id) { {
     const users = loadUsers();
     const user = users.find(item => item.id === id);
 
@@ -490,7 +569,7 @@ function selectUser(id) {
         String(today.getMonth() + 1).padStart(2, "0") + "-" +
         String(today.getDate()).padStart(2, "0");
 
-    data = loadData();
+    data = await loadData();
 
     loadCustomCategories();
 
@@ -759,20 +838,20 @@ function renderCalendar() {
     /* 날짜 선택 */
 
     view.querySelectorAll(".calendar-day")
-        .forEach(button => {
+    .forEach(button => {
 
-            button.addEventListener("click", () => {
+        button.addEventListener("click", async () => {
 
-                selectedDate = button.dataset.date;
+            selectedDate = button.dataset.date;
 
-                data = loadData();
+            data = await loadData();
 
-                setSaveStatus("● 저장 완료");
+            setSaveStatus("● 저장 완료");
 
-                renderHome();
-            });
-
+            renderHome();
         });
+
+    });
 }
 
 /* ==========================================
@@ -888,11 +967,11 @@ function renderHome() {
     `;
 
     document.getElementById("quickNote")
-        .addEventListener("input", event => {
+        .addEventListener("input", async event => {
 
             data.quickNote = event.target.value;
 
-            saveData();
+            await saveData();
 
         });
 }
@@ -1247,7 +1326,7 @@ function closeModal() {
    기록 저장
 ========================================== */
 
-form.addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
 
     event.preventDefault();
 
@@ -1337,7 +1416,7 @@ form.addEventListener("submit", event => {
 
     }
 
-    if (saveData()) {
+    if (await saveData()) {
 
         closeModal();
 
@@ -1351,7 +1430,7 @@ form.addEventListener("submit", event => {
    화면 클릭 이벤트
 ========================================== */
 
-view.addEventListener("click", event => {
+view.addEventListener("click", async event => {
 
     /* ---------- 사용자 이름 수정 및 삭제 ---------- */
 
@@ -1387,7 +1466,7 @@ view.addEventListener("click", event => {
 
     if (userCard) {
 
-        selectUser(userCard.dataset.userSelect);
+        await selectUser(userCard.dataset.userSelect);
 
         return;
 
@@ -1433,7 +1512,7 @@ view.addEventListener("click", event => {
             item => item.id !== id
         );
 
-        if (saveData()) {
+        if (await saveData()) {
 
             renderPage(currentPage);
 
@@ -1591,7 +1670,7 @@ async function initializeAuth() {
         String(today.getMonth() + 1).padStart(2, "0") + "-" +
         String(today.getDate()).padStart(2, "0");
 
-    data = loadData();
+    data = await loadData();
 
     loadCustomCategories();
 
