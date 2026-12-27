@@ -278,92 +278,155 @@ function saveData() {
 function renderUserSelect() {
     currentUser = null;
 
-    const users = loadUsers();
-
-    setSaveStatus("● 사용자 선택");
+    setSaveStatus("● 로그인 필요");
 
     document.getElementById("homeButton").classList.add("hidden");
     document.getElementById("userButton").classList.add("hidden");
 
-    const userCards = users.map(user => `
-        <div class="user-book"
-             data-user-select="${escapeHTML(user.id)}">
-
-            <span class="user-book-icon">📖</span>
-
-            <h2>${escapeHTML(user.name)}</h2>
-
-            <small>ENTER MY UNIVERSE</small>
-
-            <div class="user-book-actions">
-
-                <button
-                    type="button"
-                    data-user-action="rename"
-                    data-id="${escapeHTML(user.id)}">
-                    이름 수정
-                </button>
-
-                <button
-                    type="button"
-                    data-user-action="delete"
-                    data-id="${escapeHTML(user.id)}">
-                    삭제
-                </button>
-
-            </div>
-        </div>
-    `).join("");
-
     view.innerHTML = `
         <section class="user-select-page">
-
             <div class="user-heading">
-
-                <p class="eyebrow">
-                    WELCOME TO YOUR PRIVATE SPACE
-                </p>
-
+                <p class="eyebrow">WELCOME TO YOUR PRIVATE SPACE</p>
                 <h1>MY UNIVERSE</h1>
-
-                <p>
-                    당신만의 작은 우주를 선택하세요.
-                </p>
-
+                <p>이메일로 나만의 우주에 접속하세요.</p>
             </div>
 
             <div class="user-desk">
+                <div class="auth-form">
 
-                <div class="user-books">
+                    <input
+                        type="text"
+                        id="authName"
+                        placeholder="사용자 이름 (회원가입 시 입력)"
+                    >
 
-                    ${userCards}
+                    <input
+                        type="email"
+                        id="authEmail"
+                        placeholder="이메일"
+                    >
 
-                    <button
-                        type="button"
-                        class="add-user-book"
-                        id="addUserButton">
+                    <input
+                        type="password"
+                        id="authPassword"
+                        placeholder="비밀번호"
+                    >
 
-                        <span class="user-book-icon">＋</span>
-
-                        <strong>새로운 사용자</strong>
-
-                        <small>CREATE NEW SPACE</small>
-
+                    <button type="button" id="signUpButton">
+                        회원가입
                     </button>
 
+                    <button type="button" id="signInButton">
+                        로그인
+                    </button>
+
+                    <p id="authMessage"></p>
+
                 </div>
-
             </div>
-
-            <div class="user-footer">
-                EVERY PERSON HAS THEIR OWN UNIVERSE
-            </div>
-
         </section>
     `;
 
-    document.getElementById("addUserButton")
-        .addEventListener("click", addUser);
+    document.getElementById("signUpButton")
+        .addEventListener("click", signUpWithEmail);
+
+    document.getElementById("signInButton")
+        .addEventListener("click", signInWithEmail);
+}
+/* ==========================================
+   이메일 회원가입
+========================================== */
+
+async function signUpWithEmail() {
+    const name = document.getElementById("authName").value.trim();
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const message = document.getElementById("authMessage");
+
+    if (!name || !email || !password) {
+        message.textContent = "이름, 이메일, 비밀번호를 모두 입력해 주세요.";
+        return;
+    }
+
+    if (password.length < 6) {
+        message.textContent = "비밀번호는 6자 이상이어야 합니다.";
+        return;
+    }
+
+    message.textContent = "회원가입 처리 중...";
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+            data: {
+                name: name
+            }
+        }
+    });
+
+    if (error) {
+        message.textContent = "회원가입 실패: " + error.message;
+        return;
+    }
+
+    message.textContent =
+        "가입 요청이 완료되었습니다. 이메일 인증 후 로그인해 주세요.";
+}
+
+
+/* ==========================================
+   이메일 로그인
+========================================== */
+
+async function signInWithEmail() {
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const message = document.getElementById("authMessage");
+
+    if (!email || !password) {
+        message.textContent = "이메일과 비밀번호를 입력해 주세요.";
+        return;
+    }
+
+    message.textContent = "로그인 중...";
+
+    const { data: authResult, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = "로그인 실패: " + error.message;
+        return;
+    }
+
+    const authUser = authResult.user;
+
+    currentUser = {
+        id: authUser.id,
+        name: authUser.user_metadata.name || email
+    };
+
+    STORAGE_KEY = "myUniverseData_" + currentUser.id;
+
+    const today = new Date();
+
+    selectedDate =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+    data = loadData();
+
+    loadCustomCategories();
+
+    document.getElementById("homeButton").classList.remove("hidden");
+    document.getElementById("userButton").classList.remove("hidden");
+
+    setSaveStatus("● 로그인 완료");
+
+    renderCalendar();
 }
 
 /* ==========================================
@@ -1425,21 +1488,26 @@ document.getElementById("homeButton")
 /* ---------- 사용자 변경 ---------- */
 
 document.getElementById("userButton")
-    .addEventListener("click", () => {
+    .addEventListener("click", async () => {
 
         if (!currentUser) return;
 
         const confirmed = confirm(
-            "현재 공간에서 나가 사용자 선택 화면으로 이동할까요?"
+            "현재 공간에서 로그아웃할까요?"
         );
 
-        if (confirmed) {
+        if (!confirmed) return;
 
-            closeModal();
+        const { error } = await supabaseClient.auth.signOut();
 
-            renderUserSelect();
-
+        if (error) {
+            alert("로그아웃 실패: " + error.message);
+            return;
         }
+
+        closeModal();
+        currentUser = null;
+        renderUserSelect();
 
     });
 
@@ -1498,7 +1566,44 @@ function deleteCustomCategory(page, name) {
    최초 실행
 ========================================== */
 
-renderUserSelect();
+async function initializeAuth() {
+    const { data: sessionData, error } =
+        await supabaseClient.auth.getSession();
+
+    if (error || !sessionData.session) {
+        renderUserSelect();
+        return;
+    }
+
+    const authUser = sessionData.session.user;
+
+    currentUser = {
+        id: authUser.id,
+        name: authUser.user_metadata.name || authUser.email
+    };
+
+    STORAGE_KEY = "myUniverseData_" + currentUser.id;
+
+    const today = new Date();
+
+    selectedDate =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+    data = loadData();
+
+    loadCustomCategories();
+
+    document.getElementById("homeButton").classList.remove("hidden");
+    document.getElementById("userButton").classList.remove("hidden");
+
+    setSaveStatus("● 로그인 유지");
+
+    renderCalendar();
+}
+
+initializeAuth();
 
 /* ==========================================
    MY UNIVERSE
